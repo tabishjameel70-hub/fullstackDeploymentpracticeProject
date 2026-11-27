@@ -1,9 +1,6 @@
-
 const mongoose = require('mongoose');
-
 let connectionPromise = null;
-
-const connectDB = async () => {
+const connectToDB = async () => {
   if (mongoose.connection.readyState === 1) {
     return mongoose.connection;
   }
@@ -28,4 +25,4 @@ const connectDB = async () => {
   return connectionPromise;
 };
 
-module.exports = connectDB;
+module.exports = connectToDB;
