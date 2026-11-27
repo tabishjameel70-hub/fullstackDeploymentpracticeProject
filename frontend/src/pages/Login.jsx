@@ -31,7 +31,7 @@ const Login = () => {
     }
     return (
         <div className="min-h-screen flex items-center justify-center bg-gray-100 px-4">
-            <form className="bg-white p-8 rounded-lg shadow-md w-full max-w-sm">
+            <form onSubmit={handleLogin} className="bg-white p-8 rounded-lg shadow-md w-full max-w-sm">
                 <h2 className="text-2xl font-bold text-center text-gray-800 mb-6">
                     Sign In
                 </h2>
@@ -74,7 +74,6 @@ const Login = () => {
 
                 <button
                     type="submit"
-                    onClick={handleLogin}
                     className="w-full py-2.5 bg-blue-600 text-white font-semibold rounded-md hover:bg-blue-700 transition cursor-pointer"
                 >
                     Log In
