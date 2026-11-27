@@ -74,8 +74,7 @@ app.post('/api/signup', async (req, res) => {
     });
   }
 });
-app.get('/api/login', (req,res)=>{
-})
+
 app.post('/api/login', async(req,res)=>{
   const user =  await userModel.findOne({email: req.body.email});
   if(!user){
