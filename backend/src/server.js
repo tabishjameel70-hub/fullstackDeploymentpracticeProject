@@ -12,6 +12,7 @@ app.use(cors({
   origin: process.env.FRONTEND_URL,
   credentials: true,
 }));
+app.use(express.json());
 app.use(async (req, res, next) => {
   try {
     await connectedToDB();
@@ -25,7 +26,7 @@ app.use(async (req, res, next) => {
     });
   }
 });
-app.use(express.json());
+
 // models
 const userModel = require('./models/user');
 // Routes
