@@ -1,12 +1,31 @@
-const  mongoose = require('mongoose');
+
+const mongoose = require('mongoose');
+
+let connectionPromise = null;
 
 const connectDB = async () => {
-  try {
-    const conn = await mongoose.connect(process.env.MONGO_URI);
-    console.log(`MongoDB Connected: ${conn.connection.host}`);
-  } catch (error) {
-    console.error(`Error: ${error.message}`);
-    process.exit(1);
+  if (mongoose.connection.readyState === 1) {
+    return mongoose.connection;
   }
-}
-module.exports = connectDB
+
+  if (!process.env.MONGO_URI) {
+    throw new Error('MONGO_URI is missing');
+  }
+
+  if (!connectionPromise) {
+    connectionPromise = mongoose.connect(process.env.MONGO_URI)
+      .then((conn) => {
+        console.log(`MongoDB Connected: ${conn.connection.host}`);
+        return conn;
+      })
+      .catch((error) => {
+        connectionPromise = null;
+        console.error(`MongoDB Error: ${error.message}`);
+        throw error;
+      });
+  }
+
+  return connectionPromise;
+};
+
+module.exports = connectDB;
